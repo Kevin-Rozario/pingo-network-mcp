@@ -21,7 +21,7 @@ through a clean service-per-concern architecture so it's easy to extend.
 
 ## Design notes
 
-- **One service per concern** (`src/services/*`) — each does exactly one job
+- **One service per concern** (`src/services/*`) - each does exactly one job
   and is injected into the controller, so adding a new diagnostic (e.g. MTU
   discovery, bandwidth test) means adding one new service + one `registerTool`
   call, nothing else changes.
@@ -30,9 +30,9 @@ through a clean service-per-concern architecture so it's easy to extend.
   against a strict allow-list (`src/utils/validators.ts`) before it ever
   reaches a command or socket.
 - **Bounded by default.** Port scans cap at a 1024-port span, sweeps cap at
-  `/24`, everything has a timeout — so a bad input can't hang the process or
+  `/24`, everything has a timeout - so a bad input can't hang the process or
   turn into an unbounded network scan.
-- **DNS uses Node's native `dns/promises`**, not a shell command at all — one
+- **DNS uses Node's native `dns/promises`**, not a shell command at all - one
   less exec surface for the riskiest-sounding tool.
 
 ## Run it
